@@ -52,4 +52,4 @@ management port, `9000`, so point readiness probes there.
   [Child themes](child-themes.md).
 - The `template` theme, an unbranded starting point.
 - A **Register** link on the sign-in page when the realm allows self-registration.
-- The image is built on Keycloak 26.8.1.
+- The image is built on Keycloak 26.8.2.
