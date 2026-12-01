@@ -5,7 +5,7 @@ ARG THEME_JAR=*-keycloak-theme-for-kc-all-other-versions.jar
 
 # The Keycloak version is written into both FROM lines rather than an ARG,
 # so Dependabot can see it and bumps both together.
-FROM quay.io/keycloak/keycloak:26.8.1 AS builder
+FROM quay.io/keycloak/keycloak:26.8.2-3 AS builder
 ARG THEME_JAR
 
 # Enable health and metrics support
@@ -20,7 +20,7 @@ COPY dist_keycloak/${THEME_JAR} /opt/keycloak/providers/
 # Build Keycloak with the custom theme
 RUN /opt/keycloak/bin/kc.sh build
 
-FROM quay.io/keycloak/keycloak:26.8.1
+FROM quay.io/keycloak/keycloak:26.8.2-3
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
 
 # Repeated from the builder stage: an ENV does not cross stages, and without it
