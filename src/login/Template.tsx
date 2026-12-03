@@ -18,6 +18,7 @@ import { applyBrandingFavicon } from "../branding/documentBranding";
 import { loadBrandingFont } from "../branding/fonts";
 import { getChildBrand } from "../themes/childTheme";
 import { getThemeDefinition, parseThemeBrandingConfig } from "../themes/themeCatalog";
+import { LoginNotice } from "./LoginNotice";
 
 /** A realm pinned to one appearance overrides the visitor's preference. */
 function getInitialTheme(colorScheme: BrandingColorScheme): "dark" | "light" {
@@ -158,6 +159,8 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                         </h1>
                     )}
                 </CardHeader>
+
+                <LoginNotice className="mb-5" kcContext={kcContext} />
 
                 {displayMessage && kcContext.message !== undefined && (
                     <Alert

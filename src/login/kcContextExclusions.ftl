@@ -12,6 +12,10 @@
     Keycloakify ranks server-sent messages above the bundled ones. The macro
     accepts only keys of [a-zA-Z0-9-_.] up to 200 characters.
 
+    `nebariLoginNoticeTitle` and `nebariLoginNoticeText` are the realm's login
+    notice. Nothing bundles a default for them, so they are only sent when a
+    realm or a child theme defines them, and their absence means "no notice".
+
     This snippet is injected into Keycloakify's serialization loop through the
     kcContextExclusionsFtl extension point. It does not exclude any kcContext data.
 -->
@@ -21,6 +25,8 @@
     key == "url"
 >
     <@addToXKeycloakifyMessagesIfMessageKey str="nebariBrandingConfig" />
+    <@addToXKeycloakifyMessagesIfMessageKey str="nebariLoginNoticeTitle" />
+    <@addToXKeycloakifyMessagesIfMessageKey str="nebariLoginNoticeText" />
     <#list (properties.messageOverrides!"")?split(" ") as messageKey>
         <#if messageKey?trim?has_content>
             <@addToXKeycloakifyMessagesIfMessageKey str=messageKey?trim />

@@ -1,0 +1,43 @@
+# Where the Job reaches Keycloak, including any relative path such as /auth.
+keycloak:
+  url: http://keycloak-keycloakx-http/auth
+  # A Secret holding an admin of the master realm.
+  adminSecret:
+    name: keycloak-admin
+    usernameKey: username
+    passwordKey: password
+
+# The Job only needs kcadm.sh, which every Keycloak image ships. Use the image
+# your Keycloak runs.
+image:
+  repository: quay.io/nebari/nebari-keycloak-theme
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# One entry per realm. A realm that is not listed is left alone.
+loginNotice:
+  realms: {}
+  # realms:
+  #   nebari:
+  #     # false removes the realm's notice.
+  #     enabled: true
+  #     # true: Helm owns the notice. It is rewritten whenever these values
+  #     #       change and the Theme customization page shows it read-only.
+  #     # false: Helm seeds it once. After that the Admin Console owns it.
+  #     managed: true
+  #     # Optional heading.
+  #     title: "Notice"
+  #     # Plain text. A blank line separates paragraphs. Markup is not rendered.
+  #     text: |
+  #       You are accessing an information system that is provided for
+  #       authorized use only. By using this system you agree to the conditions
+  #       below.
+  #
+  #       Use of this system may be monitored, recorded and audited. Activity on
+  #       it is not private, and information stored or sent through it may be
+  #       reviewed and disclosed for security and administrative purposes.
+  #
+  #       Unauthorized or improper use may result in loss of access,
+  #       disciplinary action, and civil or criminal penalties.
+  #
+  #       If you do not agree to these conditions, do not sign in.

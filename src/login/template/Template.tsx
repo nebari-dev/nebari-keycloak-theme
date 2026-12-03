@@ -16,6 +16,7 @@ import {
 import { applyBrandingFavicon } from "../../branding/documentBranding";
 import { loadBrandingFont } from "../../branding/fonts";
 import { getThemeDefinition, parseThemeBrandingConfig } from "../../themes/themeCatalog";
+import { LoginNotice } from "../LoginNotice";
 
 /** A realm pinned to one appearance overrides the visitor's preference. */
 function getInitialTheme(colorScheme: BrandingColorScheme): "dark" | "light" {
@@ -115,7 +116,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                 ...(backgroundImage ? { backgroundImage } : {})
             }}
         >
-            <div className="w-full max-w-sm">
+            <div className="w-full max-w-[480px]">
                 <Card className="branding-card gap-6" style={{ borderRadius: `${branding.cardRadius}px` }}>
                     <CardHeader className="text-center">
                         {/* No default artwork: a template theme ships unbranded
@@ -150,6 +151,8 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                     </CardHeader>
 
                     <CardContent className="flex flex-col gap-6">
+                        <LoginNotice kcContext={kcContext} />
+
                         {displayMessage && kcContext.message !== undefined && (
                             <Alert variant={kcContext.message.type === "error" ? "destructive" : "default"}>
                                 <AlertDescription

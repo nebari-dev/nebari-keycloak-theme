@@ -10,6 +10,7 @@ export const previews = [
     "login",
     "login-providers",
     "login-error",
+    "login-notice",
     "register",
     "forgot-password",
     "update-password",
@@ -28,7 +29,7 @@ export type Preview = (typeof previews)[number];
  * so a new page can't go unchecked.
  */
 export const loginPages: Record<string, readonly Preview[]> = {
-    "Login.tsx": ["login", "login-providers", "login-error"],
+    "Login.tsx": ["login", "login-providers", "login-error", "login-notice"],
     "Register.tsx": ["register"],
     "LoginResetPassword.tsx": ["forgot-password"],
     "LoginUpdatePassword.tsx": ["update-password"],

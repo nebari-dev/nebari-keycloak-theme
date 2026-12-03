@@ -1,0 +1,8 @@
+apiVersion: v2
+name: nebari-keycloak-login-notice
+description: >-
+  Example: set each realm's login notice from Helm values, for a Keycloak that
+  runs the nebari-keycloak-theme. See docs/login-notice.md.
+type: application
+version: 0.1.0
+appVersion: "2.0.0"
