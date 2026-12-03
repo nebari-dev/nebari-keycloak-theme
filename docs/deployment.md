@@ -106,6 +106,11 @@ Two ways to put your own brand on the theme, neither of which needs a fork:
   [`examples/child-theme/`](../examples/child-theme/) is a complete one with its Dockerfile; see
   [Child themes](child-themes.md).
 
+## Showing a notice at sign-in
+
+A realm can show a notice on its sign-in pages before anyone enters credentials, with the text set in the Admin
+Console or from Helm values. See [Login notice](login-notice.md).
+
 ## Nebari Infrastructure Core
 
 NIC doesn't select this theme by default yet. Its Keycloak runs the stock image and no NIC component sets a

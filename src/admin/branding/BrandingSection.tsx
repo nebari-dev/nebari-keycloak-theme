@@ -66,6 +66,7 @@ import { useAdminClient } from "../admin-client";
 import { useRealm } from "../context/realm-context/RealmContext";
 import { BrandingPreview } from "./BrandingPreview";
 import { ImportThemeDialog } from "./ImportThemeDialog";
+import { LoginNoticeCard } from "./LoginNoticeCard";
 import { ImageCropDialog } from "./ImageCropDialog";
 
 import "./branding.css";
@@ -1427,6 +1428,10 @@ export default function BrandingSection() {
                             onImageError={setImageError}
                             value={draft.advanced}
                         />
+
+                        {/* Not part of the theme draft: it saves on its own and
+                            stays out of exported presets. */}
+                        <LoginNoticeCard />
                     </div>
 
                     <div className="branding-preview-panel">

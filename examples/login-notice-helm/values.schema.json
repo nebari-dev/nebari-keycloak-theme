@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["keycloak", "image", "loginNotice"],
+  "properties": {
+    "keycloak": {
+      "type": "object",
+      "required": ["url", "adminSecret"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https?://" },
+        "adminSecret": {
+          "type": "object",
+          "required": ["name", "usernameKey", "passwordKey"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "usernameKey": { "type": "string", "minLength": 1 },
+            "passwordKey": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["repository", "tag"],
+      "properties": {
+        "repository": { "type": "string", "minLength": 1 },
+        "tag": { "type": "string", "minLength": 1 },
+        "pullPolicy": { "enum": ["Always", "IfNotPresent", "Never"] }
+      }
+    },
+    "loginNotice": {
+      "type": "object",
+      "required": ["realms"],
+      "additionalProperties": false,
+      "properties": {
+        "realms": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[A-Za-z0-9_-]+$" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["enabled", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "managed": { "type": "boolean", "default": true },
+              "title": { "type": "string", "maxLength": 120 },
+              "text": { "type": "string", "minLength": 1, "maxLength": 4000 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

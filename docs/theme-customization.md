@@ -35,6 +35,9 @@ The settings are grouped into cards:
 
 A fourth card, [Advanced settings](#advanced-settings), is collapsed under *Layout*.
 
+Below the cards, a **Login notice** card sets a banner for the realm's sign-in pages. It saves on its own and is
+not part of the theme; see [Login notice](login-notice.md).
+
 ### Preview, publish and discard
 
 The **Live preview** beside the cards renders the draft with the same components as the login page, in

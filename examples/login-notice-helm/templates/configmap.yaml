@@ -1,0 +1,24 @@
+{{- if .Values.loginNotice.realms }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-login-notice
+  labels:
+    app.kubernetes.io/name: nebari-keycloak-login-notice
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  apply-login-notice.sh: |
+{{ .Files.Get "files/apply-login-notice.sh" | indent 4 }}
+  {{- range $realm, $notice := .Values.loginNotice.realms }}
+  # Keycloak's realm localization endpoint takes this object as is.
+  {{- $messages := dict "nebariLoginNoticeText" (trim $notice.text) }}
+  {{- if $notice.title }}{{ $_ := set $messages "nebariLoginNoticeTitle" $notice.title }}{{ end }}
+  {{ $realm }}.messages.json: {{ $messages | toJson | quote }}
+  {{- end }}
+  run.sh: |
+    #!/usr/bin/env bash
+    set -euo pipefail
+    {{- range $realm, $notice := .Values.loginNotice.realms }}
+    bash /login-notice/apply-login-notice.sh {{ $realm | quote }} {{ printf "/login-notice/%s.messages.json" $realm | quote }} {{ $notice.enabled | quote }} {{ ternary $notice.managed true (hasKey $notice "managed") | quote }}
+    {{- end }}
+{{- end }}

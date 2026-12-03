@@ -21,6 +21,8 @@ image `quay.io/nebari/nebari-keycloak-theme`.
 - **Runtime branding input is untrusted.** Anything that reaches the login page from the Theme customization
   editor, an imported JSON file or the realm's localization messages goes through `normalizeBrandingConfig`.
   Never render it as HTML or CSS text; see [`docs/theme-customization.md`](docs/theme-customization.md).
+  The login notice follows the same rule through `src/branding/loginNotice.ts`; see
+  [`docs/login-notice.md`](docs/login-notice.md).
 - **The child-theme contract is public API.** `data-brand`, `data-kc-theme-type`, `data-theme`, the custom
   properties on `:root` in `src/theme.css`, the `dist/logo/` paths and the `brand`, `styles` and
   `messageOverrides` theme properties are what downstream themes build on. Renaming or removing one breaks them;

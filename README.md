@@ -144,7 +144,8 @@ check catches and how to read a failure.
 | `src/components/patternfly/` | Adapters that present PatternFly's API and render Nebari components |
 | `src/components/nebari/` | Compositions owned by this repo, such as the profile menu and password field |
 | `src/themes/` | The theme catalog: each theme's logo, default palette and editor setting |
-| `src/branding/` | Runtime branding: the published config, its validation, palette derivation, image upload |
+| `src/branding/` | Runtime branding: the published config, its validation, palette derivation, image upload, and the login notice's text rules |
+| `examples/login-notice-helm/` | An example chart that sets a realm's login notice from Helm values |
 | `custom_themes/` | Branding presets the editor offers for import, shipped inside the JAR |
 | `src/theme.css` | Tokens, the cascade-layer order and login-page styles |
 | `themes.json` | The themes to build; one JAR pair per theme |
@@ -167,6 +168,7 @@ check catches and how to read a failure.
 | [Deployment](docs/deployment.md) | JARs, the published image, and selecting the theme on a realm |
 | [Upgrading](docs/upgrading.md) | What changes between major versions, and what to do about it |
 | [Theme customization](docs/theme-customization.md) | The runtime branding editor, the `template` theme, and adding a theme |
+| [Login notice](docs/login-notice.md) | A per-realm banner on the sign-in pages, set from the Admin Console or Helm |
 | [Child themes](docs/child-themes.md) | Extending this theme from another repository: CSS, logos and login wording, without a fork |
 | [Screenshots](docs/screenshots.md) | Every login page in light and dark mode, as `main` renders it |
 | [Releasing](docs/releasing.md) | The publish workflow, versioning and dependency policy |

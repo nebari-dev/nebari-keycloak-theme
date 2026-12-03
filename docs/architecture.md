@@ -26,6 +26,9 @@ implementations in [`src/login/pages/`](../src/login/pages/) &mdash; sign in, re
 password, update password, verify email and update profile. Every other page falls through to Keycloakify's
 default implementation, so a page this theme hasn't written still works, just unstyled.
 
+Both themes' templates also render the realm's [login notice](login-notice.md), when it has one, above the form
+on the pages a visitor starts on.
+
 Each theme has its own set of those eight pages, chosen once by
 [`src/login/uiSets.ts`](../src/login/uiSets.ts) from the theme name Keycloak reports:
 

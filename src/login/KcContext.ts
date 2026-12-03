@@ -22,7 +22,7 @@ const previewPageIds = {
     error: "error.ftl"
 } as const;
 
-type PreviewName = keyof typeof previewPageIds | "login-providers" | "login-error";
+type PreviewName = keyof typeof previewPageIds | "login-providers" | "login-error" | "login-notice";
 
 /**
  * The mock's own `themeName` is a placeholder that matches no theme in the
@@ -90,6 +90,32 @@ function getUnbrandedKcContextMock(previewName: string | null, themeName: string
                     }
                 }
             }),
+            themeName
+        );
+    }
+
+    /* The sign-in page of a realm with a login notice. Its words arrive as
+       server-sent messages, as a realm's localization overrides do. */
+    if (name === "login-notice") {
+        const kcContext = getKcContextMock({ pageId: "login.ftl" });
+
+        return withThemeName(
+            {
+                ...kcContext,
+                "x-keycloakify": {
+                    ...kcContext["x-keycloakify"],
+                    messages: {
+                        ...kcContext["x-keycloakify"].messages,
+                        nebariLoginNoticeTitle: "Notice",
+                        nebariLoginNoticeText: [
+                            "You are accessing an information system that is provided for authorized use only. By using this system you agree to the conditions below.",
+                            "Use of this system may be monitored, recorded and audited. Activity on it is not private, and information stored or sent through it may be reviewed and disclosed for security and administrative purposes.",
+                            "Unauthorized or improper use may result in loss of access, disciplinary action, and civil or criminal penalties.",
+                            "If you do not agree to these conditions, do not sign in."
+                        ].join("\n\n")
+                    }
+                }
+            },
             themeName
         );
     }
