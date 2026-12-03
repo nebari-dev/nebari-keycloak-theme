@@ -17,6 +17,7 @@ only: nothing is accepted and nothing is recorded. The decision behind this shap
 | Not seen by | A user with a live Keycloak session, who skips the login page; a realm that redirects straight to an external identity provider; service accounts |
 | Text | Plain text, up to 4,000 characters, with an optional title of up to 120 |
 | Look | A fixed, subtle tint taken from the text color. It follows light and dark mode and has no setting |
+| Card width | 480px on a page that shows the notice, 384px everywhere else |
 
 A realm with no notice text shows nothing.
 

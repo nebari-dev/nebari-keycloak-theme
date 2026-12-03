@@ -18,6 +18,7 @@ import { applyBrandingFavicon } from "../branding/documentBranding";
 import { loadBrandingFont } from "../branding/fonts";
 import { getChildBrand } from "../themes/childTheme";
 import { getThemeDefinition, parseThemeBrandingConfig } from "../themes/themeCatalog";
+import { hasLoginNotice } from "../branding/loginNotice";
 import { LoginNotice } from "./LoginNotice";
 
 /** A realm pinned to one appearance overrides the visitor's preference. */
@@ -107,6 +108,11 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
         >
             <Card
                 className="nebari-login-card gap-0 py-0"
+                /* Present only on a page that shows the realm's notice; the
+                   card is wider there. See `.nebari-login-card` in theme.css. */
+                data-login-notice={
+                    hasLoginNotice(kcContext["x-keycloakify"].messages, kcContext.pageId) ? "" : undefined
+                }
                 style={isBranded ? { borderRadius: `${branding.cardRadius}px` } : undefined}
             >
                 <div className="nebari-logo-header">

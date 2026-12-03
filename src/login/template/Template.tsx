@@ -16,6 +16,7 @@ import {
 import { applyBrandingFavicon } from "../../branding/documentBranding";
 import { loadBrandingFont } from "../../branding/fonts";
 import { getThemeDefinition, parseThemeBrandingConfig } from "../../themes/themeCatalog";
+import { hasLoginNotice } from "../../branding/loginNotice";
 import { LoginNotice } from "../LoginNotice";
 
 /** A realm pinned to one appearance overrides the visitor's preference. */
@@ -116,7 +117,11 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                 ...(backgroundImage ? { backgroundImage } : {})
             }}
         >
-            <div className="w-full max-w-[480px]">
+            {/* Wider on a page that shows the realm's login notice, which is
+                several sentences long. */}
+            <div
+                className={`w-full ${hasLoginNotice(kcContext["x-keycloakify"].messages, kcContext.pageId) ? "max-w-[480px]" : "max-w-sm"}`}
+            >
                 <Card className="branding-card gap-6" style={{ borderRadius: `${branding.cardRadius}px` }}>
                     <CardHeader className="text-center">
                         {/* No default artwork: a template theme ships unbranded

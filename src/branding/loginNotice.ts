@@ -109,3 +109,8 @@ export function getLoginNotice(
 
     return { title: normalizeLoginNoticeTitle(messages[LOGIN_NOTICE_TITLE_KEY]), paragraphs };
 }
+
+/** Whether a page shows a notice, so a template can make room for it. */
+export function hasLoginNotice(messages: Record<string, string | undefined>, pageId: string): boolean {
+    return getLoginNotice(messages, pageId) !== undefined;
+}

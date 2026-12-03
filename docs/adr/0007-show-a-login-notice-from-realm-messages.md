@@ -40,8 +40,8 @@ Show a display-only notice on the login pages, read from two realm localization 
 - Helm sets the same messages through a Job running `kcadm.sh` (`examples/login-notice-helm/`). A `managed`
   flag per realm, stored as the `nebari.loginNotice.managed` realm attribute, makes the card read-only when
   Helm owns the notice.
-- The login card is 480px wide, up from 384px, in both themes, so a notice of several sentences reads
-  comfortably.
+- On a page that shows a notice the login card is 480px wide, up from 384px, in both themes, so several
+  sentences read comfortably. Pages without a notice keep 384px.
 
 ## Consequences
 
@@ -49,7 +49,8 @@ Show a display-only notice on the login pages, read from two realm localization 
   action or a provider, and a record that supersedes this one.
 - A user with a live Keycloak session is not shown the login page, so the notice is seen once per session. A
   realm that sends users straight to an external identity provider skips it.
-- The wider card changes every login page of every realm and child theme, not only realms with a notice.
+- A realm with a notice has a wider card on the three pages that show it than on the steps after them, so
+  the card changes width once during sign-in. A realm without a notice is unchanged.
 - A child theme can supply the two message keys in its own `messages_<locale>.properties` without listing them
   in `messageOverrides`.
 - A realm message that contains markup shows it as typed. That is deliberate.

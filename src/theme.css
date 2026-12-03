@@ -322,12 +322,18 @@ samp {
 .nebari-login-card {
     position: relative;
     z-index: 1;
-    width: min(480px, 100%);
+    width: min(384px, 100%);
     padding: 24px;
     background: #fff;
     border: 1px solid #b7b7bb;
     border-radius: 12px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+
+/* A realm's login notice is several sentences long, so the card widens on the
+   pages that show one. Unlayered, like the rule it adjusts. */
+.nebari-login-card[data-login-notice] {
+    width: min(480px, 100%);
 }
 
 /* ---- Backdrop ---- */

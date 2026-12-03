@@ -7,7 +7,7 @@ import {
     normalizeLoginNoticeText,
     normalizeLoginNoticeTitle
 } from "../src/branding/loginNotice";
-import { openPreview } from "./previews";
+import { loginCards, openPreview } from "./previews";
 
 /* The login notice is written by a realm admin and shown to every
    unauthenticated visitor on the page that collects passwords, so it is
@@ -61,6 +61,16 @@ for (const theme of ["nebari", "template"]) {
     test(`${theme}: no notice is drawn for a realm that has none`, async ({ page }) => {
         await openPreview(page, theme, "login");
         await expect(page.locator("#nebari-login-notice")).toHaveCount(0);
+    });
+
+    test(`${theme}: the card is wider only on a page that shows a notice`, async ({ page }) => {
+        const cardWidth = async () => (await page.locator(loginCards[theme]).first().boundingBox())?.width;
+
+        await openPreview(page, theme, "login");
+        expect(await cardWidth()).toBe(384);
+
+        await openPreview(page, theme, "login-notice");
+        expect(await cardWidth()).toBe(480);
     });
 
     test(`${theme}: the notice has a tinted background`, async ({ page }) => {
