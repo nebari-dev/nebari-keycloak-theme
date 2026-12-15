@@ -22,7 +22,8 @@ const nebariUiSet = {
     LoginResetPassword: lazy(() => import("./pages/LoginResetPassword")),
     LoginUpdatePassword: lazy(() => import("./pages/LoginUpdatePassword")),
     LoginVerifyEmail: lazy(() => import("./pages/LoginVerifyEmail")),
-    LoginUpdateProfile: lazy(() => import("./pages/LoginUpdateProfile"))
+    LoginUpdateProfile: lazy(() => import("./pages/LoginUpdateProfile")),
+    Terms: lazy(() => import("./pages/Terms"))
 };
 
 const templateUiSet: typeof nebariUiSet = {
@@ -34,7 +35,8 @@ const templateUiSet: typeof nebariUiSet = {
     LoginResetPassword: lazy(() => import("./template/pages/LoginResetPassword")),
     LoginUpdatePassword: lazy(() => import("./template/pages/LoginUpdatePassword")),
     LoginVerifyEmail: lazy(() => import("./template/pages/LoginVerifyEmail")),
-    LoginUpdateProfile: lazy(() => import("./template/pages/LoginUpdateProfile"))
+    LoginUpdateProfile: lazy(() => import("./template/pages/LoginUpdateProfile")),
+    Terms: lazy(() => import("./template/pages/Terms"))
 };
 
 export type LoginUiSet = typeof nebariUiSet;

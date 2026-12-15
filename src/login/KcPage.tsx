@@ -62,7 +62,8 @@ export default function KcPage(props: { kcContext: KcContext }) {
         LoginResetPassword,
         LoginUpdatePassword,
         LoginVerifyEmail,
-        LoginUpdateProfile
+        LoginUpdateProfile,
+        Terms
     } = getLoginUiSet(kcContext.themeName);
 
     return (
@@ -135,6 +136,14 @@ export default function KcPage(props: { kcContext: KcContext }) {
                                 doUseDefaultCss={false}
                                 UserProfileFormFields={UserProfileFormFields}
                                 doMakeUserConfirmPassword
+                            />
+                        );
+                    case "terms.ftl":
+                        return (
+                            <Terms
+                                {...{ kcContext, i18n, Template }}
+                                classes={undefined}
+                                doUseDefaultCss={false}
                             />
                         );
                     default:

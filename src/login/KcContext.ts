@@ -19,10 +19,22 @@ const previewPageIds = {
     "verify-email": "login-verify-email.ftl",
     "update-profile": "login-update-profile.ftl",
     info: "info.ftl",
-    error: "error.ftl"
+    error: "error.ftl",
+    terms: "terms.ftl"
 } as const;
 
 type PreviewName = keyof typeof previewPageIds | "login-providers" | "login-error";
+
+/** Sample terms for the `terms` preview, in the HTML a realm override may use. */
+const previewTermsText = [
+    "<p>This system is for authorized use only. By continuing, you agree to the acceptable use policy of this deployment.</p>",
+    "<ul>",
+    "<li>Use your own account and keep your credentials private.</li>",
+    "<li>Activity on this system may be monitored and recorded.</li>",
+    "<li>Do not store data here that the policy does not allow.</li>",
+    "</ul>",
+    "<p>Select Decline to sign out without accessing the system.</p>"
+].join("");
 
 /**
  * The mock's own `themeName` is a placeholder that matches no theme in the
@@ -124,6 +136,24 @@ function getUnbrandedKcContextMock(previewName: string | null, themeName: string
                 pageId: "info.ftl",
                 overrides: { messageHeader: "Your account has been updated" }
             }),
+            themeName
+        );
+    }
+
+    /* Keycloak ships `termsText` empty; a realm writes its own in Localization.
+       The preview supplies sample terms, as a realm override would, so the page
+       shows the text panel and how paragraphs and a list are laid out. */
+    if (name === "terms") {
+        const kcContext = getKcContextMock({ pageId: "terms.ftl" });
+
+        return withThemeName(
+            {
+                ...kcContext,
+                "x-keycloakify": {
+                    ...kcContext["x-keycloakify"],
+                    messages: { ...kcContext["x-keycloakify"].messages, termsText: previewTermsText }
+                }
+            },
             themeName
         );
     }

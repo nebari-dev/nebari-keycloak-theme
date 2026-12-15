@@ -569,8 +569,13 @@ samp {
 
 /* ---- Buttons ---- */
 
+/* A submit button is the page's primary action, except an outline one: Decline on
+   the terms page and Cancel on an app-initiated update-password both submit the
+   form, because Keycloak reads which button was pressed, but are secondary.
+   They keep the component's outline styling. The exclusion is wrapped in
+   :where() so these rules keep the specificity the rest of the file expects. */
 .nebari-button,
-:where(.nebari-login-wrapper) button[type="submit"],
+:where(.nebari-login-wrapper) button[type="submit"]:where(:not([data-variant="outline"])),
 :where(.nebari-login-wrapper) input[type="submit"],
 .btn {
     display: inline-flex;
@@ -592,27 +597,27 @@ samp {
 }
 
 .nebari-button-primary,
-:where(.nebari-login-wrapper) button[type="submit"],
+:where(.nebari-login-wrapper) button[type="submit"]:where(:not([data-variant="outline"])),
 :where(.nebari-login-wrapper) input[type="submit"] {
     color: #ffffff;
     background: #9547c0;
 }
 
 .nebari-button-primary:hover,
-:where(.nebari-login-wrapper) button[type="submit"]:hover,
+:where(.nebari-login-wrapper) button[type="submit"]:where(:not([data-variant="outline"])):hover,
 :where(.nebari-login-wrapper) input[type="submit"]:hover {
     background: var(--accent-dark);
 }
 
 .nebari-button-primary:active,
-:where(.nebari-login-wrapper) button[type="submit"]:active,
+:where(.nebari-login-wrapper) button[type="submit"]:where(:not([data-variant="outline"])):active,
 :where(.nebari-login-wrapper) input[type="submit"]:active {
     background: var(--accent-dark);
     transform: scale(0.99);
 }
 
 .nebari-button-primary:disabled,
-:where(.nebari-login-wrapper) button[type="submit"]:disabled,
+:where(.nebari-login-wrapper) button[type="submit"]:where(:not([data-variant="outline"])):disabled,
 :where(.nebari-login-wrapper) input[type="submit"]:disabled {
     opacity: 0.5;
     cursor: not-allowed;
@@ -941,14 +946,14 @@ a.nebari-button.nebari-button-primary:visited {
 [data-theme="dark"] .nebari-label-wrapper { color: #eb8a83; }
 
 [data-theme="dark"] .nebari-button-primary,
-[data-theme="dark"] :where(.nebari-login-wrapper) button[type="submit"],
+[data-theme="dark"] :where(.nebari-login-wrapper) button[type="submit"]:where(:not([data-variant="outline"])),
 [data-theme="dark"] :where(.nebari-login-wrapper) input[type="submit"] {
     background: #b34ee4;
     color: #111114;
 }
 
 [data-theme="dark"] .nebari-button-primary:hover,
-[data-theme="dark"] :where(.nebari-login-wrapper) button[type="submit"]:hover,
+[data-theme="dark"] :where(.nebari-login-wrapper) button[type="submit"]:where(:not([data-variant="outline"])):hover,
 [data-theme="dark"] :where(.nebari-login-wrapper) input[type="submit"]:hover {
     background: #c268ec;
     color: #111114;
@@ -1285,7 +1290,7 @@ a.nebari-button.nebari-button-primary:visited {
 }
 
 :root .nebari-login-wrapper[data-branded] .nebari-button-primary,
-:root .nebari-login-wrapper[data-branded] button[type="submit"],
+:root .nebari-login-wrapper[data-branded] button[type="submit"]:where(:not([data-variant="outline"])),
 :root .nebari-login-wrapper[data-branded] input[type="submit"],
 :root .nebari-login-wrapper[data-branded] a.nebari-button.nebari-button-primary,
 :root .nebari-login-wrapper[data-branded] a.nebari-button.nebari-button-primary:visited {
@@ -1295,7 +1300,7 @@ a.nebari-button.nebari-button-primary:visited {
 }
 
 :root .nebari-login-wrapper[data-branded] .nebari-button-primary:hover,
-:root .nebari-login-wrapper[data-branded] button[type="submit"]:hover,
+:root .nebari-login-wrapper[data-branded] button[type="submit"]:where(:not([data-variant="outline"])):hover,
 :root .nebari-login-wrapper[data-branded] input[type="submit"]:hover,
 :root .nebari-login-wrapper[data-branded] a.nebari-button.nebari-button-primary:hover,
 :root .nebari-login-wrapper[data-branded] a.nebari-button.nebari-button-primary:focus {
@@ -1401,7 +1406,7 @@ a.nebari-button.nebari-button-primary:visited {
 /* A trailing arrow on the primary action, drawn with a mask so it takes the
    button's text colour. `input[type="submit"]` cannot carry ::after and keeps
    its plain label. */
-:root [data-button-arrow] :is(#kc-login, .nebari-button-primary, button[type="submit"])::after {
+:root [data-button-arrow] :is(#kc-login, .nebari-button-primary, button[type="submit"]:where(:not([data-variant="outline"])))::after {
     content: "";
     display: inline-block;
     width: 1em;
@@ -1414,12 +1419,12 @@ a.nebari-button.nebari-button-primary:visited {
     transition: transform 0.15s ease;
 }
 
-:root [data-button-arrow] :is(#kc-login, .nebari-button-primary, button[type="submit"]):is(:hover, :focus-visible)::after {
+:root [data-button-arrow] :is(#kc-login, .nebari-button-primary, button[type="submit"]:where(:not([data-variant="outline"]))):is(:hover, :focus-visible)::after {
     transform: translateX(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    :root [data-button-arrow] :is(#kc-login, .nebari-button-primary, button[type="submit"])::after {
+    :root [data-button-arrow] :is(#kc-login, .nebari-button-primary, button[type="submit"]:where(:not([data-variant="outline"])))::after {
         transition: none;
     }
 }

@@ -42,6 +42,7 @@ Keycloak context, so you get hot reload without a Keycloak server:
 | `update-profile` | Update profile |
 | `info` | Info page |
 | `error` | Error page |
+| `terms` | Terms and Conditions, with sample terms |
 
 These are defined in `getKcContextMockForPreview` in [`src/login/KcContext.ts`](../src/login/KcContext.ts).
 The same previews are what the [screenshot](development.md#screenshot-tests) and
