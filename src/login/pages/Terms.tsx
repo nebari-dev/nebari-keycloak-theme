@@ -2,7 +2,7 @@ import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { Button } from "@/components/ui/button";
-import { TermsDocument } from "../TermsDocument";
+import { PolicyPanel } from "../PolicyPanel";
 import { getTermsHtml } from "../termsText";
 
 /**
@@ -27,7 +27,7 @@ export default function Terms(props: PageProps<Extract<KcContext, { pageId: "ter
             headerNode={msg("termsTitle")}
         >
             <form action={url.loginAction} className="flex flex-col gap-5" id="kc-terms-form" method="post">
-                {termsHtml !== "" && <TermsDocument html={termsHtml} label={msgStr("termsTitle")} />}
+                {termsHtml !== "" && <PolicyPanel html={termsHtml} label={msgStr("termsTitle")} />}
 
                 {/* `type` and `name` are baked into each render element: Base UI
                     merges the render element's props last, so `Button`'s default

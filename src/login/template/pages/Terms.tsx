@@ -2,7 +2,7 @@ import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "../../KcContext";
 import type { I18n } from "../../i18n";
 import { Button } from "@/components/shadcn/button";
-import { TermsDocument } from "../../TermsDocument";
+import { PolicyPanel } from "../../PolicyPanel";
 import { getTermsHtml } from "../../termsText";
 
 /**
@@ -27,7 +27,7 @@ export default function Terms(props: PageProps<Extract<KcContext, { pageId: "ter
             headerNode={msg("termsTitle")}
         >
             <form action={url.loginAction} className="flex flex-col gap-6" id="kc-terms-form" method="post">
-                {termsHtml !== "" && <TermsDocument html={termsHtml} label={msgStr("termsTitle")} />}
+                {termsHtml !== "" && <PolicyPanel html={termsHtml} label={msgStr("termsTitle")} />}
 
                 {/* Keycloak reads which button was pressed from its `name`. */}
                 <div className="flex flex-col gap-3">

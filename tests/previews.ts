@@ -17,7 +17,8 @@ export const previews = [
     "update-profile",
     "info",
     "error",
-    "terms"
+    "terms",
+    "consent"
 ] as const;
 
 export type Preview = (typeof previews)[number];
@@ -37,7 +38,8 @@ export const loginPages: Record<string, readonly Preview[]> = {
     "LoginUpdateProfile.tsx": ["update-profile"],
     "Info.tsx": ["info"],
     "Error.tsx": ["error"],
-    "Terms.tsx": ["terms"]
+    "Terms.tsx": ["terms"],
+    "Consent.tsx": ["consent"]
 };
 
 /** The login card in each theme in themes.json. */

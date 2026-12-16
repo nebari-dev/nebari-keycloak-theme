@@ -165,6 +165,7 @@ check catches and how to read a failure.
 | [Ownership](docs/ownership.md) | Which Keycloak files this theme forks, why, and what keeps them honest |
 | [Customization](docs/customization.md) | Tokens, logo, translations, login pages and design-system components |
 | [Deployment](docs/deployment.md) | JARs, the published image, and selecting the theme on a realm |
+| [Terms and consent](docs/consent.md) | Asking users to accept a usage policy: versioned consent, or Keycloak's Terms and Conditions |
 | [Upgrading](docs/upgrading.md) | What changes between major versions, and what to do about it |
 | [Theme customization](docs/theme-customization.md) | The runtime branding editor, the `template` theme, and adding a theme |
 | [Child themes](docs/child-themes.md) | Extending this theme from another repository: CSS, logos and login wording, without a fork |

@@ -23,7 +23,7 @@ const previewPageIds = {
     terms: "terms.ftl"
 } as const;
 
-type PreviewName = keyof typeof previewPageIds | "login-providers" | "login-error";
+type PreviewName = keyof typeof previewPageIds | "login-providers" | "login-error" | "consent";
 
 /** Sample terms for the `terms` preview, in the HTML a realm override may use. */
 const previewTermsText = [
@@ -35,6 +35,17 @@ const previewTermsText = [
     "</ul>",
     "<p>Select Decline to sign out without accessing the system.</p>"
 ].join("");
+
+/** Realm messages for the `consent` preview, as plain text with paragraphs. */
+const previewConsentMessages = {
+    nebariConsentTitle: "Acceptable use policy",
+    nebariConsentText: [
+        "This system is for authorized use only. Activity on it may be monitored and recorded.",
+        "Use your own account and keep your credentials private. Do not store data here that the policy does not allow.",
+        "Select Accept to continue, or Decline to return to the sign-in page."
+    ].join("\n\n"),
+    nebariConsentAccept: "I accept the acceptable use policy"
+};
 
 /**
  * The mock's own `themeName` is a placeholder that matches no theme in the
@@ -152,6 +163,56 @@ function getUnbrandedKcContextMock(previewName: string | null, themeName: string
                 "x-keycloakify": {
                     ...kcContext["x-keycloakify"],
                     messages: { ...kcContext["x-keycloakify"].messages, termsText: previewTermsText }
+                }
+            },
+            themeName
+        );
+    }
+
+    /* Verify Profile asking only for a consent attribute, as Keycloak serves it:
+       the error is already set on that one field, and the policy text and title
+       are realm messages the attribute refers to. See src/login/consent.ts. */
+    if (name === "consent") {
+        const kcContext = getKcContextMock({
+            pageId: "login-update-profile.ftl",
+            overrides: {
+                profile: {
+                    attributesByName: {
+                        username: { value: "jane" },
+                        email: { value: "jane@example.com" },
+                        firstName: { value: "Jane" },
+                        lastName: { value: "Doe" },
+                        acceptedUsePolicy: {
+                            name: "acceptedUsePolicy",
+                            displayName: "${nebariConsentTitle}",
+                            required: true,
+                            readOnly: false,
+                            multivalued: false,
+                            values: [],
+                            validators: { options: { options: ["2026-12"] } },
+                            annotations: {
+                                nebariConsent: "true",
+                                inputType: "multiselect-checkboxes",
+                                inputHelperTextBefore: "${nebariConsentText}",
+                                inputOptionLabels: { "2026-12": "${nebariConsentAccept}" }
+                            } as Record<string, unknown>
+                        }
+                    }
+                },
+                messagesPerField: {
+                    existsError: (...fieldNames: string[]) => fieldNames.includes("acceptedUsePolicy"),
+                    get: (fieldName: string) =>
+                        fieldName === "acceptedUsePolicy" ? "Please specify this field." : ""
+                }
+            }
+        });
+
+        return withThemeName(
+            {
+                ...kcContext,
+                "x-keycloakify": {
+                    ...kcContext["x-keycloakify"],
+                    messages: { ...kcContext["x-keycloakify"].messages, ...previewConsentMessages }
                 }
             },
             themeName

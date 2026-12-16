@@ -18,6 +18,7 @@ Each capture is cropped to the card. The page name is the `?preview=` value that
 
 | Page | Light | Dark |
 | --- | --- | --- |
+| `consent` | <img src="../tests/screenshots/linux/nebari/consent.png" alt="consent, light" width="360"> | <img src="../tests/screenshots/linux/nebari/consent-dark.png" alt="consent, dark" width="360"> |
 | `error` | <img src="../tests/screenshots/linux/nebari/error.png" alt="error, light" width="360"> | <img src="../tests/screenshots/linux/nebari/error-dark.png" alt="error, dark" width="360"> |
 | `forgot-password` | <img src="../tests/screenshots/linux/nebari/forgot-password.png" alt="forgot-password, light" width="360"> | <img src="../tests/screenshots/linux/nebari/forgot-password-dark.png" alt="forgot-password, dark" width="360"> |
 | `info` | <img src="../tests/screenshots/linux/nebari/info.png" alt="info, light" width="360"> | <img src="../tests/screenshots/linux/nebari/info-dark.png" alt="info, dark" width="360"> |

@@ -23,8 +23,10 @@ changes what they are made of.
 
 [`src/login/KcPage.tsx`](../src/login/KcPage.tsx) routes on the page Keycloak asks for. Nine pages have custom
 implementations in [`src/login/pages/`](../src/login/pages/) &mdash; sign in, register, info, error, reset
-password, update password, verify email, update profile and terms and conditions. Every other page falls through
-to Keycloakify's default implementation, so a page this theme hasn't written still works, just unstyled.
+password, update password, verify email, update profile and terms and conditions. Update profile also has a
+consent screen, drawn in its place when the realm's consent attribute is the only field to fill in; see
+[Terms and consent](consent.md). Every other page falls through to Keycloakify's default implementation, so a
+page this theme hasn't written still works, just unstyled.
 
 Each theme has its own set of those nine pages, chosen once by
 [`src/login/uiSets.ts`](../src/login/uiSets.ts) from the theme name Keycloak reports:

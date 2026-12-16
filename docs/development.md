@@ -76,7 +76,7 @@ hand in the [compose loop](quick-start.md#the-compose-loop-consoles).
 
 ## Screenshot tests
 
-Each theme in [`tests/visual.spec.ts`](../tests/visual.spec.ts) runs the eleven login previews and a full-page
+Each theme in [`tests/visual.spec.ts`](../tests/visual.spec.ts) runs the twelve login previews and a full-page
 capture in light and dark mode; dark baselines carry a `-dark` suffix. They are compared against baselines on every
 pull request. Preview a theme in the dev server with `?theme=template`.
 

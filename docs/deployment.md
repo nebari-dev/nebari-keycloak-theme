@@ -106,54 +106,12 @@ Two ways to put your own brand on the theme, neither of which needs a fork:
   [`examples/child-theme/`](../examples/child-theme/) is a complete one with its Dockerfile; see
   [Child themes](child-themes.md).
 
-## Terms and Conditions
+## Terms and consent
 
-The theme styles Keycloak's built-in **Terms and Conditions** required action, so a realm can ask users to
-accept a usage policy without any extension. Keycloak shows the page after the user's credentials are checked
-and before the session starts. **Accept** records the time on the user, in the `terms_and_conditions`
-attribute, and continues to the application. **Decline** ends the sign-in, and the action stays pending, so the
-page comes back at the next attempt.
-
-To turn it on:
-
-1. **Authentication &rarr; Required actions**: enable **Terms and Conditions**. Turn on **Set as default
-   action** to give it to every new user.
-2. Existing users get it from **Users &rarr; _user_ &rarr; Required user actions**, or through the Admin API.
-3. **Realm settings &rarr; Localization &rarr; Realm overrides**: set `termsTitle` and `termsText` for each
-   locale. Keycloak ships `termsText` empty, and the page leaves the text panel out when it is. The text may
-   use simple HTML (paragraphs, lists, links); it goes through Keycloak's own sanitizer, as on Keycloak's own
-   page, and anything else is stripped.
-
-The same settings in a realm export:
-
-```json
-{
-  "localizationTexts": {
-    "en": {
-      "termsTitle": "Acceptable use policy",
-      "termsText": "<p>This system is for authorized use only.</p>"
-    }
-  },
-  "requiredActions": [
-    {
-      "alias": "TERMS_AND_CONDITIONS",
-      "name": "Terms and Conditions",
-      "providerId": "TERMS_AND_CONDITIONS",
-      "enabled": true,
-      "defaultAction": true,
-      "priority": 20,
-      "config": {}
-    }
-  ]
-}
-```
-
-Keycloak asks each user once. Nothing re-prompts when the text changes: to ask everyone again after a policy
-change, assign the action to them again.
-
-Self-registration has a separate checkbox: the **Terms and conditions** step of the registration flow, under
-**Authentication &rarr; Flows &rarr; registration**, which is off by default. It shows the same `termsTitle` and
-`termsText` on the sign-up form, and the theme styles it too, but it records nothing on the user.
+The theme styles two ways for a realm to ask users to accept a usage policy, both built on Keycloak's own
+required actions and both set up entirely in realm configuration: Keycloak's **Terms and Conditions** action,
+and a versioned **consent** step built on **Verify Profile** that asks every user, existing ones included. See
+[Terms and consent](consent.md) for which to use and how to configure each.
 
 ## Nebari Infrastructure Core
 
