@@ -21,44 +21,70 @@ sign-in page itself is a separate feature.
 
 ## Consent
 
-Consent uses Keycloak's **Verify Profile** required action. On every sign-in Keycloak checks the user's profile
-against the realm's user-profile configuration, and stops anyone whose profile doesn't pass. The policy is a
-required user-profile attribute whose only allowed value is the current policy version. A user without that
-value, new or existing, is stopped and asked.
+### How it works
 
-Keycloak draws that step as its update-profile page. When the consent attribute is the only thing wrong with
-the profile, the theme draws it as a consent screen instead: the policy text, **Decline** and **Accept**.
-**Accept** stores the version on the user. **Decline** returns to the sign-in page without storing anything, so
-the user is asked again next time. If other profile fields also need filling in, the ordinary form is shown,
-with the policy text and an "I accept" checkbox among the fields.
+Two pieces do the work, and it helps to keep them apart:
 
-### Setting it up
+- **Keycloak decides who is asked, and stores the answer.** The policy is a user-profile attribute, here
+  `acceptedUsePolicy`, that is *required* and accepts only one value: the current policy version, such as
+  `2026-12`. Keycloak's **Verify Profile** required action checks every user's profile at every sign-in. A user
+  without that exact value fails the check, whether they are new, existing, or accepted an older version, and
+  Keycloak stops them on its "update your profile" step until the profile passes.
+- **The theme only changes how that step looks.** When the consent attribute is the *only* thing wrong with the
+  profile, the theme draws the step as a consent screen instead of a profile form.
 
-1. **Realm settings &rarr; Localization &rarr; Realm overrides**: add the title, the text and the checkbox label
-   for each locale. The keys are yours to choose; these are the ones used below. The text is plain text: a blank
-   line starts a new paragraph, and markup shows as typed.
+```mermaid
+flowchart TD
+    A["User signs in<br/>(password, SSO, ...)"] --> B{"Keycloak: Verify Profile<br/>does the profile pass?"}
+    B -->|"yes: acceptedUsePolicy is<br/>the current version"| OK["Signed in"]
+    B -->|no| C{"Theme: is the consent attribute<br/>the only field that fails?"}
+    C -->|yes| D["Consent screen<br/>policy text, Decline, Accept"]
+    C -->|"no: other fields missing too"| E["Keycloak's profile form,<br/>with the policy text and<br/>an accept checkbox among the fields"]
+    D -->|Decline| R["Back to the sign-in page<br/>nothing stored,<br/>asked again next time"]
+    D -->|Accept| S["Keycloak stores the version on the user<br/>and logs an UPDATE_PROFILE event"]
+    E -->|"Submit, box ticked"| S
+    S --> OK
+```
 
-   | Key | Example |
-   | --- | --- |
-   | `nebariConsentTitle` | `Acceptable use policy` |
-   | `nebariConsentText` | `This system is for authorized use only. Activity may be monitored and recorded.` |
-   | `nebariConsentAccept` | `I accept the acceptable use policy` |
+The consent screen, as a user meets it:
 
-2. **Realm settings &rarr; User profile**: add an attribute, here `acceptedUsePolicy`, set up as in the JSON
-   below. The parts that matter:
-   - **Required** for users only, so administrators can still create accounts without it.
-   - **Permissions**: users can view and edit it. They have to be able to submit it.
-   - An **options** validator with exactly one option, the current policy version, such as `2026-12`. The theme
-     shows its consent screen only when there is exactly one.
-   - The annotation **`nebariConsent`** set to `true`. That is how the theme recognises the attribute, whatever
-     it is called.
-   - The display name and the `inputHelperTextBefore` annotation pointing at the title and text messages. The
-     theme reads both. Keycloak's own form shows them too, which is what the fallback form uses.
+<img src="images/consent/consent-screen.png" alt="The consent screen: the title Acceptable use policy, the policy text in a panel, and Decline and Accept buttons" width="432">
 
-3. **Authentication &rarr; Required actions**: check that **Verify Profile** is enabled. It is by default.
+Because the question comes from Keycloak, changing the policy is a matter of changing the version: every stored
+answer stops matching, and everyone is asked again at their next sign-in. Nobody has to be assigned anything.
 
-The attribute in the user-profile JSON (**Realm settings &rarr; User profile &rarr; JSON editor**, or
-`PUT /admin/realms/{realm}/users/profile`):
+### Turning it on
+
+Everything is realm configuration, in the Admin console or a realm import. Nothing is installed besides the
+theme.
+
+**1. The attribute.** **Realm settings &rarr; User profile &rarr; Create attribute**. The name is yours; the
+theme finds the attribute by its `nebariConsent` annotation, not by its name.
+
+![The User profile attribute list, with acceptedUsePolicy highlighted](images/consent/user-profile.png)
+
+In **General settings** and **Permission**:
+
+- **Display name**: `${nebariConsentTitle}`, the title message from step 2.
+- **Required field** on, **Required for: Only users**. Everyone who signs in is asked, administrators included;
+  "only users" means an administrator creating an account in the console doesn't have to fill it in for them.
+- **Who can edit / view**: both **User** and **Admin**. The user has to be allowed to submit it.
+
+![General settings and Permission of the attribute: Required field on, required for only users, users and admins can edit and view](images/consent/attribute-settings.png)
+
+In **Validations** and **Annotations**:
+
+- An **options** validator with exactly one option: the current version. The theme shows its consent screen only
+  when there is exactly one.
+- The annotations `nebariConsent` = `true`, `inputType` = `multiselect-checkboxes`, `inputHelperTextBefore` =
+  `${nebariConsentText}`, and `inputOptionLabels`, which maps the version to `${nebariConsentAccept}`. The last
+  three are what Keycloak's own profile form uses when it shows the policy among other fields.
+
+![Validations: an options validator allowing 2026-12. Annotations: nebariConsent, inputType, inputHelperTextBefore and inputOptionLabels](images/consent/attribute-validation.png)
+
+The console can't edit an annotation whose value is an object, so `inputOptionLabels` shows as
+`[object Object]`. Saving the form keeps the real value; set or change it in the **JSON editor** tab. The whole
+attribute, for the JSON editor or `PUT /admin/realms/{realm}/users/profile`:
 
 ```json
 {
@@ -79,7 +105,19 @@ The attribute in the user-profile JSON (**Realm settings &rarr; User profile &ra
 }
 ```
 
-The localization in a realm export:
+**2. The messages.** **Realm settings &rarr; Localization &rarr; Realm overrides**, for each locale. The keys
+are yours to choose, as long as the attribute points at them. The text is plain text: a blank line starts a new
+paragraph, and markup shows as typed.
+
+| Key | Used for | Example |
+| --- | --- | --- |
+| `nebariConsentTitle` | The screen's title | `Acceptable use policy` |
+| `nebariConsentText` | The policy text | `This system is for authorized use only. Activity may be monitored and recorded.` |
+| `nebariConsentAccept` | The checkbox label on Keycloak's own form | `I accept the acceptable use policy` |
+
+![Realm overrides with the three nebariConsent messages](images/consent/localization.png)
+
+In a realm import:
 
 ```json
 {
@@ -93,28 +131,64 @@ The localization in a realm export:
 }
 ```
 
-A realm export that lists `requiredActions` registers only the actions it lists. If yours lists any, include
+**3. Verify Profile.** **Authentication &rarr; Required actions**: **Verify Profile** must be enabled. It is by
+default.
+
+![The Required actions list, with Verify Profile enabled and highlighted](images/consent/required-actions.png)
+
+A realm import that lists `requiredActions` registers only the actions it lists. If yours lists any, include
 `VERIFY_PROFILE`, or the realm has no Verify Profile and nobody is asked.
 
-### Changing the policy
+**4. Optional: the audit trail.** **Realm settings &rarr; Events &rarr; User events settings**: turn on **Save
+events**. If the realm saves only some event types, add `UPDATE_PROFILE` and `VERIFY_PROFILE` to them.
 
-Update the text, then change the version in both places: the options validator and the key of
-`inputOptionLabels`, for example to `2027-03`. Every stored `2026-12` is now invalid, so every user is asked at
-their next sign-in. Nobody has to be assigned anything.
+### Changing the policy, or turning it off
+
+| To | Do |
+| --- | --- |
+| Ask everyone again, after the policy changes | Update the text, then change the version in both places: the options validator and the key in `inputOptionLabels` (JSON editor), for example to `2027-03` |
+| Stop asking, keeping what was recorded | On the attribute, turn **Required field** off and save |
+| Remove it | Delete the attribute and the three messages. The versions already stored stay on the users, hidden unless the user profile's **Unmanaged attributes** setting shows them |
+
+Don't turn off **Verify Profile** to stop consent. It also stops Keycloak checking the rest of the profile.
 
 ### What is recorded
 
-The user's `acceptedUsePolicy` attribute holds the version they last accepted. With **Realm settings &rarr;
-Events &rarr; User events** on, each acceptance is also an `UPDATE_PROFILE` event carrying
-`updated_acceptedUsePolicy` and `previous_acceptedUsePolicy`, with its time. A `VERIFY_PROFILE` event records
-each time a user was asked.
+The version the user last accepted is on the user, under the attribute. An administrator sees it on the user's
+**Details** tab:
+
+![A user's details, with Acceptable use policy ticked: I accept the acceptable use policy](images/consent/user.png)
+
+With user events saved, each acceptance is an `UPDATE_PROFILE` event with the time, carrying
+`updated_acceptedUsePolicy` and, after a policy change, `previous_acceptedUsePolicy`. A `VERIFY_PROFILE` event
+records each time a user was asked. They are on **Events**, or on the user's own **Events** tab:
+
+![The user's events, with the UPDATE_PROFILE event expanded: updated_acceptedUsePolicy is 2026-12](images/consent/events.png)
+
+### How the screen is built
+
+For whoever maintains the theme:
+
+- Keycloak serves Verify Profile as `login-update-profile.ftl`, with the failing fields already marked.
+  `getConsentRequest` in [`src/login/consent.ts`](../src/login/consent.ts) returns a consent request only when
+  the attribute annotated `nebariConsent: "true"` is the only field marked, and its options validator allows
+  exactly one value. [`KcPage.tsx`](../src/login/KcPage.tsx) then renders
+  [`Consent`](../src/login/pages/Consent.tsx) instead of the profile form.
+- **Accept** submits `acceptedUsePolicy=<version>`. Keycloak validates the whole profile on submit and treats a
+  field missing from the form as emptied, so the screen also sends the user's other editable fields back
+  unchanged, as hidden inputs. Read-only fields are left out, as Keycloak's own form leaves them out.
+- **Decline** is a link to Keycloak's restart-login URL.
+- The title, text and label are realm messages named in the attribute (`${nebariConsentTitle}` and so on).
+  Keycloakify passes such messages to the page by itself, so the theme's FreeMarker template is unchanged.
+- The text is rendered as text, never HTML, with control and bidirectional-override characters removed.
 
 ### Limits
 
-- The attribute appears in the user's **Account** console like any other profile field, and an administrator
-  sees it on the user. It is required and the validator accepts only the current version, so a user can't set
-  anything else there.
+- The attribute appears in the user's **Account** console like any other profile field. It is required and the
+  validator accepts only the current version, so a user can't set anything else there.
 - A user with a live Keycloak session isn't asked until they next sign in.
+- Sign-ins that can't show a page are refused until the user has accepted. A script that gets a token with a
+  user's password (the password grant) gets `invalid_grant`, "Account is not fully set up".
 
 ## Terms and Conditions
 

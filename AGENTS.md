@@ -46,7 +46,7 @@ npm run test:screenshots             # every dev-server spec except a11y: screen
 npm run test:a11y                    # login-page accessibility (axe + keyboard), every theme and scheme
 npm run test:a11y:consoles           # Admin + Account accessibility; needs the compose Keycloak running
 npm run test:smoke:consoles          # opens every Admin screen and tab, fails on a crash; needs the compose Keycloak
-npm run docs:console-images          # recapture the Theme customization doc images; needs the compose Keycloak
+npm run docs:console-images          # recapture the Admin console doc images; needs the compose Keycloak
 npm run build-keycloak-theme         # guards + tsc + vite build + one JAR pair per theme in dist_keycloak/
 docker compose up -d --build keycloak   # consoles, on the nebari realm
 ```
