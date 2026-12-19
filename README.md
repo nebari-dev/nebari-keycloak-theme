@@ -20,7 +20,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="tests/screenshots/linux/nebari/full-page-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="tests/screenshots/linux/nebari/full-page-light.png">
-    <img src="tests/screenshots/linux/nebari/full-page-light.png" alt="The Nebari sign-in page" width="400">
+    <img src="tests/screenshots/linux/nebari/full-page-light.png" alt="The Nebari sign-in page" width="640">
   </picture>
 </p>
 
