@@ -11,8 +11,8 @@ import { KEYCLOAK_URL } from "./tests/a11y/environment";
  *   (`npm run test:a11y:consoles`), run by CI.
  * - `smoke-admin`: opens every Admin screen and tab and checks the console
  *   survives (`npm run test:smoke:consoles`), run by CI.
- * - `docs-images`: recaptures the images in docs/theme-customization.md
- *   (`npm run docs:console-images`), run by hand.
+ * - `docs-images`: recaptures the images in docs/theme-customization.md and
+ *   docs/consent.md (`npm run docs:console-images`), run by hand.
  */
 export default defineConfig({
     fullyParallel: true,

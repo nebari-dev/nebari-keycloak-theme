@@ -106,6 +106,13 @@ Two ways to put your own brand on the theme, neither of which needs a fork:
   [`examples/child-theme/`](../examples/child-theme/) is a complete one with its Dockerfile; see
   [Child themes](child-themes.md).
 
+## Terms and consent
+
+The theme styles two ways for a realm to ask users to accept a usage policy, both built on Keycloak's own
+required actions and both set up entirely in realm configuration: Keycloak's **Terms and Conditions** action,
+and a versioned **consent** step built on **Verify Profile** that asks every user, existing ones included. See
+[Terms and consent](consent.md) for which to use and how to configure each.
+
 ## Nebari Infrastructure Core
 
 NIC doesn't select this theme by default yet. Its Keycloak runs the stock image and no NIC component sets a

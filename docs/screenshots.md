@@ -18,6 +18,7 @@ Each capture is cropped to the card. The page name is the `?preview=` value that
 
 | Page | Light | Dark |
 | --- | --- | --- |
+| `consent` | <img src="../tests/screenshots/linux/nebari/consent.png" alt="consent, light" width="360"> | <img src="../tests/screenshots/linux/nebari/consent-dark.png" alt="consent, dark" width="360"> |
 | `error` | <img src="../tests/screenshots/linux/nebari/error.png" alt="error, light" width="360"> | <img src="../tests/screenshots/linux/nebari/error-dark.png" alt="error, dark" width="360"> |
 | `forgot-password` | <img src="../tests/screenshots/linux/nebari/forgot-password.png" alt="forgot-password, light" width="360"> | <img src="../tests/screenshots/linux/nebari/forgot-password-dark.png" alt="forgot-password, dark" width="360"> |
 | `info` | <img src="../tests/screenshots/linux/nebari/info.png" alt="info, light" width="360"> | <img src="../tests/screenshots/linux/nebari/info-dark.png" alt="info, dark" width="360"> |
@@ -25,6 +26,7 @@ Each capture is cropped to the card. The page name is the `?preview=` value that
 | `login-error` | <img src="../tests/screenshots/linux/nebari/login-error.png" alt="login-error, light" width="360"> | <img src="../tests/screenshots/linux/nebari/login-error-dark.png" alt="login-error, dark" width="360"> |
 | `login-providers` | <img src="../tests/screenshots/linux/nebari/login-providers.png" alt="login-providers, light" width="360"> | <img src="../tests/screenshots/linux/nebari/login-providers-dark.png" alt="login-providers, dark" width="360"> |
 | `register` | <img src="../tests/screenshots/linux/nebari/register.png" alt="register, light" width="360"> | <img src="../tests/screenshots/linux/nebari/register-dark.png" alt="register, dark" width="360"> |
+| `terms` | <img src="../tests/screenshots/linux/nebari/terms.png" alt="terms, light" width="360"> | <img src="../tests/screenshots/linux/nebari/terms-dark.png" alt="terms, dark" width="360"> |
 | `update-password` | <img src="../tests/screenshots/linux/nebari/update-password.png" alt="update-password, light" width="360"> | <img src="../tests/screenshots/linux/nebari/update-password-dark.png" alt="update-password, dark" width="360"> |
 | `update-profile` | <img src="../tests/screenshots/linux/nebari/update-profile.png" alt="update-profile, light" width="360"> | <img src="../tests/screenshots/linux/nebari/update-profile-dark.png" alt="update-profile, dark" width="360"> |
 | `verify-email` | <img src="../tests/screenshots/linux/nebari/verify-email.png" alt="verify-email, light" width="360"> | <img src="../tests/screenshots/linux/nebari/verify-email-dark.png" alt="verify-email, dark" width="360"> |

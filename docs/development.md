@@ -16,7 +16,7 @@ Setting up is covered in [Quick start](quick-start.md). This page is the referen
 | `npm run test:a11y` | [Accessibility tests](#accessibility-tests) for the login pages, against the dev server |
 | `npm run test:a11y:consoles` | Accessibility tests for the Admin and Account consoles, against the compose loop |
 | `npm run test:smoke:consoles` | [Smoke test](#console-smoke-test) of every Admin screen and tab, against the compose loop |
-| `npm run docs:console-images` | Recaptures the Admin Console images in [Theme customization](theme-customization.md) from the compose loop |
+| `npm run docs:console-images` | Recaptures the Admin Console images in [Theme customization](theme-customization.md) and [Terms and consent](consent.md) from the compose loop |
 | `npm run lint` | Biome lint and format check, failing on warnings |
 | `npm run format` | Biome formatter, writing changes in place |
 
@@ -76,7 +76,7 @@ hand in the [compose loop](quick-start.md#the-compose-loop-consoles).
 
 ## Screenshot tests
 
-Each theme in [`tests/visual.spec.ts`](../tests/visual.spec.ts) runs the ten login previews and a full-page
+Each theme in [`tests/visual.spec.ts`](../tests/visual.spec.ts) runs the twelve login previews and a full-page
 capture in light and dark mode; dark baselines carry a `-dark` suffix. They are compared against baselines on every
 pull request. Preview a theme in the dev server with `?theme=template`.
 
@@ -103,6 +103,13 @@ the page along with them.
   through the Admin API, captures, and removes it again. It is the `docs-images` project of
   [`playwright.consoles.config.ts`](../playwright.consoles.config.ts), which CI doesn't run: after changing the
   editor, run `docker compose up -d --build keycloak`, then `npm run docs:console-images`, and commit the images.
+
+[Terms and consent](consent.md) is captured the same way, by
+[`tests/console/consent.capture.ts`](../tests/console/consent.capture.ts), into `docs/images/consent/`. It adds the
+consent attribute, its messages and a demo user to the `nebari` realm, signs the user in and accepts, captures
+the settings, the consent screen and the recorded event, and puts the realm back. It drives the Admin API as the
+`master` realm's `admin`, because once the attribute is required the `nebari` realm's own administrator can't get
+a token until it has accepted.
 
 ### Regenerate baselines on Linux
 

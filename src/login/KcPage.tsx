@@ -3,6 +3,7 @@ import type { KcContext } from "./KcContext";
 import { useI18n } from "./i18n";
 import DefaultPage from "keycloakify/login/DefaultPage";
 import { getLoginUiSet } from "./uiSets";
+import { getConsentRequest } from "./consent";
 
 // Error boundary: catches DefaultPage's assert(false) for unrecognised Keycloak
 // page IDs (e.g. pages introduced in KC 26 that keycloakify doesn't know yet).
@@ -62,7 +63,9 @@ export default function KcPage(props: { kcContext: KcContext }) {
         LoginResetPassword,
         LoginUpdatePassword,
         LoginVerifyEmail,
-        LoginUpdateProfile
+        LoginUpdateProfile,
+        Terms,
+        Consent
     } = getLoginUiSet(kcContext.themeName);
 
     return (
@@ -127,7 +130,21 @@ export default function KcPage(props: { kcContext: KcContext }) {
                                 doUseDefaultCss={false}
                             />
                         );
-                    case "login-update-profile.ftl":
+                    case "login-update-profile.ftl": {
+                        /* Verify Profile asking only for the realm's consent
+                           attribute is drawn as a consent screen; see consent.ts. */
+                        const consent = getConsentRequest(kcContext);
+
+                        if (consent !== undefined) {
+                            return (
+                                <Consent
+                                    {...{ kcContext, i18n, Template, consent }}
+                                    classes={undefined}
+                                    doUseDefaultCss={false}
+                                />
+                            );
+                        }
+
                         return (
                             <LoginUpdateProfile
                                 {...{ kcContext, i18n, Template }}
@@ -135,6 +152,15 @@ export default function KcPage(props: { kcContext: KcContext }) {
                                 doUseDefaultCss={false}
                                 UserProfileFormFields={UserProfileFormFields}
                                 doMakeUserConfirmPassword
+                            />
+                        );
+                    }
+                    case "terms.ftl":
+                        return (
+                            <Terms
+                                {...{ kcContext, i18n, Template }}
+                                classes={undefined}
+                                doUseDefaultCss={false}
                             />
                         );
                     default:
